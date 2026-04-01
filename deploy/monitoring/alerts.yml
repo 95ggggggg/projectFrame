@@ -1,0 +1,29 @@
+groups:
+  - name: projectframe.rules
+    rules:
+      - alert: ProjectFrameAllSlotsDown
+        expr: max(up{job=~"projectframe-blue|projectframe-green"}) < 1
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "projectFrame is unreachable"
+          description: "Both blue and green slots are unreachable for more than 1 minute."
+
+      - alert: ProjectFrameNoHealthySlot
+        expr: max(projectframe_up{job=~"projectframe-blue|projectframe-green"}) < 1
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "projectFrame has no healthy slot"
+          description: "No running slot reported projectframe_up=1 for more than 1 minute."
+
+      - alert: HighContainerCpuUsage
+        expr: rate(container_cpu_usage_seconds_total{name=~"projectframe-(blue|green)"}[5m]) > 0.8
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "projectFrame container CPU usage is high"
+          description: "Container {{ $labels.name }} is using more than 80% CPU for 5 minutes."

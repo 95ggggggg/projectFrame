@@ -1,0 +1,16 @@
+name: Deploy Staging
+
+on:
+  push:
+    branches:
+      - develop
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    uses: ./.github/workflows/deploy-template.yml
+    secrets: inherit
+    with:
+      environment_name: staging
+      image_tag: staging-${{ github.sha }}
+      ref_name: ${{ github.sha }}

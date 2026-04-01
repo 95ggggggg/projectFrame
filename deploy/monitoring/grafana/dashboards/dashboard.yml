@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: projectframe
+    orgId: 1
+    folder: projectFrame
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /etc/grafana/provisioning/dashboards/json
